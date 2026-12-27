@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+  ai:
+    openai:
+      api-key: ${GROQ_API_KEY:}
+      base-url: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}
+      chat:
+        model: ${GROQ_MODEL:qwen/qwen3.8-27b}
+    mcp:
+      client:
+        enabled: true
+        type: SYNC
+        streamable-http:
+          connections:
+            smartstock-server:
+              url: http://localhost:8081
+              endpoint: /mcp

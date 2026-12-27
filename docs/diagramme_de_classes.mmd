@@ -1,0 +1,86 @@
+classDiagram
+    class Produit {
+        +Long id
+        +String reference
+        +String designation
+        +String categorie
+        +BigDecimal prixVente
+        +Integer quantiteStock
+        +Integer seuilAlerte
+        +estEnAlerte() boolean
+    }
+
+    class Fournisseur {
+        +Long id
+        +String nom
+        +String email
+        +String telephone
+    }
+
+    class Mouvement {
+        +Long id
+        +TypeMouvement type
+        +Integer quantite
+        +LocalDateTime dateMouvement
+        +String motif
+    }
+
+    class CommandeFournisseur {
+        +Long id
+        +Integer quantiteCommandee
+        +StatutCommande statut
+        +LocalDateTime dateCreation
+        +LocalDateTime dateReception
+    }
+
+    class TypeMouvement {
+        <<enumeration>>
+        ENTREE
+        SORTIE
+    }
+
+    class StatutCommande {
+        <<enumeration>>
+        EN_ATTENTE
+        RECUE
+        ANNULEE
+    }
+
+    class StockService {
+        +rechercherProduits(query, categorie) List~ProduitDto~
+        +enregistrerVente(reference, quantite) MouvementDto
+        +produitsEnAlerte() List~ProduitDto~
+        +passerCommande(reference, quantite) CommandeDto
+        +receptionnerCommande(reference) CommandeDto
+        +valeurStock() ValeurStockDto
+    }
+
+    class StockMcpTools {
+        +rechercherProduits(...)
+        +enregistrerVente(...)
+        +produitsEnAlerte()
+        +passerCommande(...)
+        +receptionnerCommande(...)
+        +valeurStock()
+    }
+
+    class ChatService {
+        -ChatClient chatClient
+        +ask(conversationId, message) String
+    }
+
+    class ChatController {
+        +chat(ChatRequest) ChatResponse
+    }
+
+    Fournisseur "1" --> "*" CommandeFournisseur : fournit
+    Produit "1" --> "*" CommandeFournisseur : concerne
+    Produit "1" --> "*" Mouvement : trace
+    Mouvement --> TypeMouvement
+    CommandeFournisseur --> StatutCommande
+    StockMcpTools --> StockService : délègue
+    StockService --> Produit
+    StockService --> Fournisseur
+    StockService --> Mouvement
+    StockService --> CommandeFournisseur
+    ChatController --> ChatService : délègue

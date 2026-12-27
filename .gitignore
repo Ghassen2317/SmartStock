@@ -1,0 +1,12 @@
+﻿.vscode/
+.idea/
+*.iml
+**/target/
+*.jar
+*.war
+*.mv.db
+*.trace.db
+*.h2.db
+*.log
+.env
+!.env.example
